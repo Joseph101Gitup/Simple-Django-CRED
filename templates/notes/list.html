@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}My Notes — NoteVault{% endblock %}
+
+{% block content %}
+<div class="notes-page">
+    <div class="page-header">
+        <h1>📒 My Notes</h1>
+        <a href="{% url 'notes:create' %}" class="btn btn-primary">+ New Note</a>
+    </div>
+
+    <!-- Search bar -->
+    <form method="get" class="search-bar">
+        <input type="search" name="q" class="form-input" placeholder="🔍  Search notes…" value="{{ query }}" />
+        <button type="submit" class="btn btn-secondary">Search</button>
+        {% if query %}
+        <a href="{% url 'notes:list' %}" class="btn btn-secondary">✕ Clear</a>
+        {% endif %}
+    </form>
+
+    {% if notes %}
+    <div class="notes-grid">
+        {% for note in notes %}
+        <a href="{% url 'notes:detail' note.pk %}" class="note-card">
+            <div class="note-card-top">
+                <span class="note-card-title">{{ note.title }}</span>
+                <span class="badge badge-{{ note.priority }}">{{ note.get_priority_display }}</span>
+            </div>
+            <p class="note-card-content">{{ note.content }}</p>
+            <div class="note-card-meta">
+                Updated {{ note.updated_at|date:"M d, Y" }}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🗒️</div>
+        {% if query %}
+        <h3>No notes match "{{ query }}"</h3>
+        <p>Try a different search term or <a href="{% url 'notes:list' %}">clear the filter</a>.</p>
+        {% else %}
+        <h3>No notes yet</h3>
+        <p>Create your first note and start organising your ideas.</p>
+        <a href="{% url 'notes:create' %}" class="btn btn-primary" style="margin-top:1.25rem">
+            + Create your first note
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Floating action button -->
+<a href="{% url 'notes:create' %}" class="fab" title="New Note">＋</a>
+
+{% endblock %}

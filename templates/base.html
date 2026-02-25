@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}NoteVault{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}A secure personal note-taking app with full CRUD functionality.{% endblock %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="{% url 'landing' %}" class="navbar-brand">
+      <div class="logo-icon">📝</div>
+      <span>NoteVault</span>
+    </a>
+
+    <ul class="navbar-nav">
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'notes:list' %}" class="nav-link">My Notes</a></li>
+        <li><a href="{% url 'notes:create' %}" class="nav-link">+ New</a></li>
+      {% else %}
+        <li><a href="{% url 'landing' %}" class="nav-link">Home</a></li>
+      {% endif %}
+    </ul>
+
+    <div class="navbar-user">
+      {% if user.is_authenticated %}
+        <span>Hello, <strong>{{ user.username }}</strong></span>
+        <form method="post" action="{% url 'logout' %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- ── Flash Messages ─────────────────────────────────── -->
+  {% if messages %}
+    <div class="messages-container" id="msgContainer">
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags|default:'info' }}" id="msg-{{ forloop.counter }}">
+          {{ msg }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ── Page Content ───────────────────────────────────── -->
+  {% block content %}{% endblock %}
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer>
+    <p>NoteVault &copy; 2025 &mdash; Built with Django &amp; ❤️</p>
+  </footer>
+
+  <!-- ── Scripts ────────────────────────────────────────── -->
+  <script>
+    // Auto-dismiss flash messages after 4 seconds
+    setTimeout(() => {
+      const container = document.getElementById('msgContainer');
+      if (container) {
+        container.style.transition = 'opacity 0.5s ease';
+        container.style.opacity = '0';
+        setTimeout(() => container.remove(), 500);
+      }
+    }, 4000);
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

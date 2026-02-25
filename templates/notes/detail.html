@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ note.title }} — NoteVault{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+    <div style="margin-bottom:1.5rem;">
+        <a href="{% url 'notes:list' %}" class="btn btn-secondary btn-sm">← Back to Notes</a>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-card-header">
+            <h1>{{ note.title }}</h1>
+            <div class="detail-meta">
+                <span class="badge badge-{{ note.priority }}">{{ note.get_priority_display }}</span>
+                <span>Created: {{ note.created_at|date:"M d, Y H:i" }}</span>
+                <span>Updated: {{ note.updated_at|date:"M d, Y H:i" }}</span>
+            </div>
+        </div>
+
+        <div class="detail-content">{{ note.content }}</div>
+
+        <div class="detail-actions">
+            <a href="{% url 'notes:update' note.pk %}" class="btn btn-primary">✏️ Edit</a>
+            <a href="{% url 'notes:delete' note.pk %}" class="btn btn-danger">🗑 Delete</a>
+            <a href="{% url 'notes:list' %}" class="btn btn-secondary">← All Notes</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

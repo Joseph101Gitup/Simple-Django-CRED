@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Note — NoteVault{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div style="margin-bottom:1.5rem;">
+        {% if note %}
+        <a href="{% url 'notes:detail' note.pk %}" class="btn btn-secondary btn-sm">← Back</a>
+        {% else %}
+        <a href="{% url 'notes:list' %}" class="btn btn-secondary btn-sm">← Back to Notes</a>
+        {% endif %}
+    </div>
+
+    <div class="form-card">
+        <h1>{% if action == 'Create' %}📝 New Note{% else %}✏️ Edit Note{% endif %}</h1>
+        <p class="form-subtitle">
+            {% if action == 'Create' %}Capture something worth remembering.{% else %}Update your note below.{% endif %}
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Title -->
+            <div class="form-group">
+                <label class="form-label" for="{{ form.title.id_for_label }}">Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                <ul class="errorlist">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <!-- Content -->
+            <div class="form-group">
+                <label class="form-label" for="{{ form.content.id_for_label }}">Content</label>
+                {{ form.content }}
+                <div class="char-counter" id="charCounter">0 / ∞</div>
+                {% if form.content.errors %}
+                <ul class="errorlist">{% for e in form.content.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <!-- Priority -->
+            <div class="form-group">
+                <label class="form-label" for="{{ form.priority.id_for_label }}">Priority</label>
+                {{ form.priority }}
+                {% if form.priority.errors %}
+                <ul class="errorlist">{% for e in form.priority.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    {% if action == 'Create' %}Create Note →{% else %}Save Changes →{% endif %}
+                </button>
+                {% if note %}
+                <a href="{% url 'notes:detail' note.pk %}" class="btn btn-secondary">Cancel</a>
+                {% else %}
+                <a href="{% url 'notes:list' %}" class="btn btn-secondary">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const textarea = document.getElementById('{{ form.content.id_for_label }}');
+    const counter = document.getElementById('charCounter');
+    function updateCounter() {
+        counter.textContent = textarea.value.length + ' characters';
+    }
+    textarea.addEventListener('input', updateCounter);
+    updateCounter();
+</script>
+{% endblock %}

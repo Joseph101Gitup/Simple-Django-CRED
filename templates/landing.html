@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}NoteVault — Capture Your Thoughts{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────── -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-eyebrow">✨ Your Personal Knowledge Base</div>
+        <h1>
+            Capture Ideas,<br>
+            <span class="gradient-text">Stay Organized</span>
+        </h1>
+        <p>
+            NoteVault is a fast, beautiful note-taking app with full
+            Create, Read, Update &amp; Delete capabilities — all secured
+            behind your personal account.
+        </p>
+        <div class="hero-cta">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Get Started Free →</a>
+            <a href="{% url 'login' %}" class="btn btn-outline btn-lg">I have an account</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Features ──────────────────────────────────────── -->
+<section class="features">
+    <h2>Everything you need, nothing you don't</h2>
+    <p class="features-subtitle">All the essentials beautifully wrapped in one place.</p>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure Login</h3>
+            <p>Your notes are private. Register &amp; login to access your personal vault — no one else can see your
+                data.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Blazing Fast CRUD</h3>
+            <p>Create, view, edit and delete notes in seconds. A minimal interface means zero friction between you and
+                your ideas.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🏷️</div>
+            <h3>Priority Tagging</h3>
+            <p>Mark notes as Low, Medium or High priority with colour-coded badges so you always know what needs
+                attention.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Instant Search</h3>
+            <p>Filter your notes by title or content instantly. Find that one idea buried three months ago in seconds.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌑</div>
+            <h3>Beautiful Dark UI</h3>
+            <p>Crafted for long writing sessions. Glassmorphism cards, smooth animations and a premium dark theme.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Fully Responsive</h3>
+            <p>Works perfectly on any screen — desktop, tablet or phone. Your notes are always within reach.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

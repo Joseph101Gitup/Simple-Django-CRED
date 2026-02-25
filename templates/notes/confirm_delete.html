@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Note — NoteVault{% endblock %}
+
+{% block content %}
+<div class="delete-page">
+    <div style="margin-bottom:1.5rem;">
+        <a href="{% url 'notes:detail' note.pk %}" class="btn btn-secondary btn-sm">← Cancel</a>
+    </div>
+
+    <div class="delete-card">
+        <span class="delete-icon">🗑️</span>
+        <h1>Delete this note?</h1>
+        <p>
+            You're about to permanently delete <strong>"{{ note.title }}"</strong>.
+            This action cannot be undone.
+        </p>
+
+        <form method="post" style="display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg">Yes, Delete</button>
+            <a href="{% url 'notes:detail' note.pk %}" class="btn btn-secondary btn-lg">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
